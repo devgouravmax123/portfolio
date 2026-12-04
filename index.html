@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gourav Singh builds reliable LLM backends, citation-verified RAG systems, and real-time applications.">
+  <title>Gourav Singh | AI Engineering Portfolio</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const system = window.matchMedia('(prefers-color-scheme: dark)');
+      const storageKey = 'portfolio-theme';
+      let choice;
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved === 'light' || saved === 'dark') choice = saved;
+      } catch {
+        // Use the system theme if browser storage is unavailable.
+      }
+
+      const applyTheme = () => {
+        root.dataset.theme = choice ?? (system.matches ? 'dark' : 'light');
+      };
+      applyTheme();
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('#theme-toggle');
+        function updateTheme() {
+          applyTheme();
+          toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+        }
+        toggle.addEventListener('click', () => {
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          updateTheme();
+          try {
+            localStorage.setItem(storageKey, choice);
+          } catch {
+            // The current page still uses the selected theme.
+          }
+        });
+        system.addEventListener('change', updateTheme);
+        updateTheme();
+        toggle.hidden = false;
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Fraunces:opsz,wght@9..144,300;9..144,700;9..144,900&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <div aria-hidden="true">
+    <span id="cursor-trail-far" class="custom-cursor"></span>
+    <span id="cursor-trail-near" class="custom-cursor"></span>
+    <span id="cursor-pulse" class="custom-cursor"></span>
+    <span id="cursor-ring" class="custom-cursor"></span>
+    <span id="cursor-dot" class="custom-cursor"></span>
+  </div>
+  <nav aria-label="Main navigation">
+    <a href="#hero" class="nav-logo"><em>~/</em>gourav-singh</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" hidden>
+      <span class="theme-switch" aria-hidden="true"></span> Dark mode
+    </button>
+  </nav>
+
+  <main>
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hero-dots" aria-hidden="true"></div>
+      <div class="hero-blob" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-intro">
+          <p class="hero-eyebrow">AI &amp; Backend Engineering</p>
+          <p class="hero-greeting">Hey, I’m</p>
+          <h1 id="hero-title" class="hero-name">Gourav<br><span class="nacc">Singh.</span></h1>
+          <p class="hero-role">B.Tech in Mathematics &amp; Computing <span>Central University of Karnataka</span></p>
+          <p class="hero-desc">I build AI systems that check their sources before answering and keep serving requests when a provider fails. My projects span document search, LLM infrastructure, and real-time chat.</p>
+          <div class="hero-badges" aria-label="Core technologies">
+            <span class="badge">Python</span>
+            <span class="badge">FastAPI</span>
+            <span class="badge">PostgreSQL</span>
+            <span class="badge">Redis</span>
+            <span class="badge">RAG &amp; BM25</span>
+            <span class="badge">LiteLLM</span>
+            <span class="badge">TypeScript</span>
+            <span class="badge">WebRTC</span>
+          </div>
+          <div class="hero-cta">
+            <a href="#projects" class="btn3d btn3d-red">View projects</a>
+            <a id="resume-link" href="my_details/Gourav_Singh_Resume_AI_engineer.pdf" class="btn3d btn3d-green" target="_blank" rel="noopener">Resume PDF</a>
+            <a id="github-link" href="https://github.com/devgouravmax123" class="btn3d btn3d-dark">GitHub</a>
+            <a href="#contact" class="btn3d btn3d-outline">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="terminal-wrapper" role="region" aria-label="Portfolio terminal">
+          <div class="t-container">
+            <div class="t-toolbar">
+              <div class="t-dots" aria-hidden="true"><div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div></div>
+              <span class="t-title-bar">gourav@portfolio: ~</span>
+              <span></span>
+            </div>
+            <div class="t-body" id="terminal-output" role="log" aria-label="Terminal output" aria-live="off" tabindex="0">
+              <div class="t-ol t-ok">Welcome to my portfolio.</div>
+              <div class="t-ol t-val">Type <span class="t-key">help</span> and press Enter to explore.</div>
+            </div>
+            <form class="t-prompt-row" id="terminal-form">
+              <span aria-hidden="true"><span class="t-ps">gourav</span><span class="t-at">@</span><span class="t-loc">portfolio</span><span class="t-dl">:~$</span></span>
+              <input class="t-input" id="terminal-input" type="text" aria-label="Terminal command" placeholder="Type a command" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="80">
+              <span class="t-caret" aria-hidden="true"></span>
+            </form>
+            <div class="t-shortcuts" id="terminal-shortcuts" role="group" aria-label="Terminal shortcuts" hidden>
+              <span>Try</span>
+              <button type="button" data-command="projects" aria-controls="terminal-output">projects</button>
+              <button type="button" data-command="skills" aria-controls="terminal-output">skills</button>
+              <button type="button" data-command="credentials" aria-controls="terminal-output">credentials</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-inner">
+        <h2 id="about-title" class="section-title">About me</h2>
+        <div class="section-divider"></div>
+        <div class="about-top">
+          <div class="about-text">
+            <p id="about-summary">I’m a final-year B.Tech student in Mathematics and Computing at Central University of Karnataka (2023–2027). I work on retrieval, backend reliability, and real-time systems.</p>
+            <p>My coursework includes data structures and algorithms, distributed computing, operating systems, database management, probability and statistics, linear algebra, numerical optimization, and AI and machine learning.</p>
+          </div>
+          <div id="skills">
+            <h3 class="skills-label">Technical skills</h3>
+            <ul class="skills-cloud">
+              <li class="s-chip">Python, TypeScript, JavaScript, SQL</li>
+              <li class="s-chip">RAG, BM25, RAG evaluation</li>
+              <li class="s-chip">LiteLLM, Groq, Gemini API, Ollama</li>
+              <li class="s-chip">FastAPI, NestJS, Node.js, REST APIs</li>
+              <li class="s-chip">Socket.IO, WebRTC</li>
+              <li class="s-chip">PostgreSQL, Redis, SQLAlchemy, Prisma</li>
+              <li class="s-chip">Docker, Nginx, GitHub Actions</li>
+              <li class="s-chip">Circuit breakers, failover, rate limiting</li>
+              <li class="s-chip">Tenant isolation, end-to-end encryption</li>
+              <li class="s-chip">pytest, k6, Prometheus, Grafana</li>
+              <li class="s-chip">React, Next.js</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tech-strip">
+          <h3 class="skills-label" id="tech-strip-title">Tools I build with</h3>
+          <div class="marquee-window" id="tech-marquee" role="region" aria-labelledby="tech-strip-title">
+            <div class="marquee-track">
+              <ul class="marquee-items">
+                <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li>
+                <li>BM25</li><li>Groq</li><li>LiteLLM</li><li>React</li>
+                <li>TypeScript</li><li>NestJS</li><li>Docker</li><li>WebRTC</li>
+                <li>Socket.IO</li><li>k6</li><li>Prometheus</li><li>Grafana</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="section-inner">
+        <h2 id="experience-title" class="section-title">Internships</h2>
+        <div class="section-divider"></div>
+        <div class="exp-grid">
+          <article id="ewb-internship" class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-title">AI &amp; ML Internship</h3>
+                <p class="exp-company">EWB Edu Tech Pvt. Ltd.</p>
+              </div>
+              <time class="exp-date" datetime="2026-10-16">Oct 2026</time>
+            </div>
+            <div class="exp-project">
+              <h4 class="exp-project-title">Subscription Churn Prediction &amp; Retention Prioritization</h4>
+              <div class="featured-p-tags" aria-label="Technologies">
+                <span class="ctag">Python</span><span class="ctag">DuckDB</span><span class="ctag">SQL</span><span class="ctag">scikit-learn</span><span class="ctag">LightGBM</span><span class="ctag">FastAPI</span><span class="ctag">PostgreSQL</span><span class="ctag">React</span><span class="ctag">Docker Compose</span>
+              </div>
+              <ul class="featured-p-points">
+                <li><strong>Built a customer data pipeline</strong> in DuckDB and SQL to turn KKBox payment and listening histories into features for recent activity, changes in listening time, and auto-renewal status. Used only data available on each prediction date to prevent data leakage.</li>
+                <li><strong>Benchmarked an inactivity rule, logistic regression, and LightGBM</strong> by training on earlier renewal cohorts and testing on a later holdout cohort. The target was whether a customer would fail to renew within 30 days of plan expiration.</li>
+                <li><strong>Developed a FastAPI and React retention dashboard</strong> that ranks customers whose subscriptions expire in the next seven days. A weekly scoring job produces an exportable shortlist of up to 100 customers with estimated churn risk and the main signals behind each score.</li>
+                <li><strong>Made weekly scoring repeatable and auditable</strong> by recording predictions and model identifiers in PostgreSQL, preventing duplicates on reruns, and tracking model performance once renewal outcomes were available. Packaged the demo with Docker Compose.</li>
+              </ul>
+            </div>
+          </article>
+          <article id="ybi-internship" class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-title">Artificial Intelligence and Generative AI Internship</h3>
+                <p class="exp-company">YBI Foundation</p>
+              </div>
+              <time class="exp-date" datetime="2026-08-27">Aug 2026</time>
+            </div>
+            <div class="exp-project">
+              <h4 class="exp-project-title">AI Customer Support Resolution Agent</h4>
+              <div class="featured-p-tags" aria-label="Technologies">
+                <span class="ctag">Python</span><span class="ctag">FastAPI</span><span class="ctag">PostgreSQL</span><span class="ctag">React</span><span class="ctag">Docker Compose</span><span class="ctag">LLM tool calling</span><span class="ctag">RAG</span>
+              </div>
+              <ul class="featured-p-points">
+                <li><strong>Built a billing support agent</strong> that uses structured LLM tool calls to look up subscription status, payment history, and cancellation timestamps for duplicate-charge, refund, and cancellation tickets.</li>
+                <li><strong>Combined customer records with retrieved billing policies</strong> to draft replies that cite the applicable policy and explain the proposed resolution.</li>
+                <li><strong>Developed a React review dashboard backed by FastAPI</strong> that shows the records and policy behind each recommendation and routes cases with missing or conflicting information to a human reviewer.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-inner">
+        <h2 id="projects-title" class="section-title">Featured work</h2>
+        <div class="section-divider"></div>
+        <div class="featured-projects-list">
+          <article id="citenza" class="featured-project-card">
+            <header class="featured-p-header">
+              <div class="featured-p-title-group">
+                <h3 class="featured-p-title">Citenza</h3>
+                <p class="featured-p-role">Multi-tenant RAG platform</p>
+              </div>
+              <div class="featured-p-links">
+                <a href="https://github.com/devgouravmax123/Citenza" class="btn3d btn3d-dark" aria-label="Citenza source code">Code</a>
+                <a href="https://citenza-doc.vercel.app/" class="btn3d btn3d-outline" aria-label="Citenza live demo">Live demo</a>
+              </div>
+            </header>
+            <div class="project-showcase">
+              <figure class="project-film">
+                <video aria-label="Citenza launch film" poster="assets/project-films/citenza.jpg" width="1920" height="1080" autoplay loop muted playsinline>
+                  <source src="assets/project-films/citenza.mp4" type="video/mp4">
+                  <a href="assets/project-films/citenza.mp4">Open the Citenza launch film</a>
+                </video>
+                <button type="button" class="film-sound-toggle" data-film-sound hidden>
+                  <span class="film-speaker" aria-hidden="true"></span>
+                </button>
+              </figure>
+              <div class="project-overview">
+                <p class="featured-p-summary">Answers questions over private documents using BM25 retrieval and Groq synthesis. The API checks citations against retrieved passages and abstains when evidence is insufficient.</p>
+                <p class="project-proof"><strong>96.8% BM25 Recall@5</strong> across 31 answerable questions in a 47-question offline benchmark. With mock synthesis, 53/53 citations passed mechanical source checks and 16/16 unanswerable questions were declined.</p>
+              </div>
+            </div>
+            <ul class="featured-p-points project-details">
+              <li><strong>48/48 offline research cases passed.</strong> All 80 source excerpts matched the original text and location.</li>
+              <li>A PostgreSQL queue indexes uploads outside the API request path using atomic job claims, worker leases, heartbeats, and retries. Workspace roles scope collections and research history, with expiring guest sessions and durable cleanup for deleted data.</li>
+            </ul>
+            <div class="featured-p-footer"><div class="featured-p-tags">
+              <span class="ctag">Python</span><span class="ctag">FastAPI</span><span class="ctag">PostgreSQL</span><span class="ctag">BM25</span><span class="ctag">Groq</span><span class="ctag">React</span><span class="ctag">Docker</span>
+            </div></div>
+          </article>
+
+          <article id="llm-gateway" class="featured-project-card">
+            <header class="featured-p-header">
+              <div class="featured-p-title-group">
+                <h3 class="featured-p-title">Self-Healing LLM Gateway</h3>
+                <p class="featured-p-role">OpenAI-compatible API with automatic provider failover</p>
+              </div>
+              <div class="featured-p-links">
+                <a href="https://github.com/devgouravmax123/self-healing-llm-gateway" class="btn3d btn3d-dark" aria-label="Self-Healing LLM Gateway source code">Code</a>
+              </div>
+            </header>
+            <p class="featured-p-summary">Routes around provider outages using jittered exponential backoff, Redis-backed circuit breakers, and automatic failover.</p>
+            <ul class="featured-p-points">
+              <li><strong>500/500 fallback responses at 335 ms p95</strong> in a local k6 test with 10 virtual users, stubbed providers, and sustained HTTP 500 responses from the primary provider.</li>
+              <li><strong>42 local reliability tests passed</strong> across retries, failover, circuit breakers, and provider recovery.</li>
+              <li>Added tenant API keys, Redis rate limiting, PostgreSQL usage and cost tracking, Prometheus metrics, and Grafana dashboards.</li>
+            </ul>
+            <div class="featured-p-footer"><div class="featured-p-tags">
+              <span class="ctag">FastAPI</span><span class="ctag">LiteLLM</span><span class="ctag">Redis</span><span class="ctag">PostgreSQL</span><span class="ctag">Prometheus</span><span class="ctag">Grafana</span><span class="ctag">k6</span>
+            </div></div>
+          </article>
+
+          <article id="chirp" class="featured-project-card">
+            <header class="featured-p-header">
+              <div class="featured-p-title-group">
+                <h3 class="featured-p-title">Chirp</h3>
+                <p class="featured-p-role">Real-time matching and chat platform</p>
+              </div>
+              <div class="featured-p-links">
+                <a href="https://github.com/devgouravmax123/stranger-chat" class="btn3d btn3d-dark" aria-label="Chirp source code">Code</a>
+                <a href="https://stranger-chat-gamma-five.vercel.app/" class="btn3d btn3d-outline" aria-label="Chirp live demo">Live demo</a>
+              </div>
+            </header>
+            <div class="project-showcase">
+              <figure class="project-film">
+                <video aria-label="Chirp launch film" poster="assets/project-films/chirp.jpg" width="1920" height="1080" autoplay loop muted playsinline>
+                  <source src="assets/project-films/chirp.mp4" type="video/mp4">
+                  <a href="assets/project-films/chirp.mp4">Open the Chirp launch film</a>
+                </video>
+                <button type="button" class="film-sound-toggle" data-film-sound hidden>
+                  <span class="film-speaker" aria-hidden="true"></span>
+                </button>
+              </figure>
+              <div class="project-overview">
+                <p class="featured-p-summary">Matches people by language, shared interests, and conversation goals, with Socket.IO chat and signaling for WebRTC calls.</p>
+                <p class="project-proof"><strong>200 concurrent clients matched at 4.88 s p95</strong> and 100/100 messages delivered at 321 ms p95 in a local load test with Redis and PostgreSQL.</p>
+              </div>
+            </div>
+            <ul class="featured-p-points project-details">
+              <li><strong>20 matchmaking unit tests passed.</strong> Local Web Crypto tests verified message, image, and audio decryption and tamper rejection.</li>
+              <li>Integrated Gemini conversation suggestions with per-user quotas and built-in prompts when generation is unavailable.</li>
+            </ul>
+            <div class="featured-p-footer"><div class="featured-p-tags">
+              <span class="ctag">Next.js</span><span class="ctag">NestJS</span><span class="ctag">Socket.IO</span><span class="ctag">WebRTC</span><span class="ctag">Web Crypto</span><span class="ctag">Prisma</span><span class="ctag">Gemini</span>
+            </div></div>
+          </article>
+        </div>
+        <p class="film-credit">Film music by <a href="https://ende.app/en">Sascha Ende</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts trimmed and faded.</p>
+      </div>
+    </section>
+
+    <section id="credentials" aria-labelledby="credentials-title">
+      <div class="section-inner">
+        <h2 id="credentials-title" class="section-title">Credentials</h2>
+        <div class="section-divider"></div>
+        <h3 class="section-subtitle">Certifications and coursework</h3>
+        <div class="credentials-grid">
+          <article class="credential-card">
+            <p class="credential-issuer">Oracle</p>
+            <h4 class="credential-name">Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h4>
+            <p class="credential-detail">Dec 2025</p>
+          </article>
+          <article class="credential-card">
+            <p class="credential-issuer">NPTEL</p>
+            <h4 class="credential-name">Privacy and Security in Online Social Media</h4>
+            <p class="credential-detail">Jul–Oct 2026 · 91%</p>
+          </article>
+          <article class="credential-card">
+            <p class="credential-issuer">NPTEL</p>
+            <h4 class="credential-name">Introduction to Software Engineering: A Road Map to Reliable Software Development and Maintenance</h4>
+            <p class="credential-detail">Jul–Oct 2026 · 90%</p>
+          </article>
+          <article class="credential-card">
+            <p class="credential-issuer">NPTEL</p>
+            <h4 class="credential-name">Introduction to Internet of Things</h4>
+            <p class="credential-detail">Jan–Apr 2026 · 91%</p>
+          </article>
+          <article class="credential-card">
+            <p class="credential-issuer">NPTEL</p>
+            <h4 class="credential-name">Cloud Computing</h4>
+            <p class="credential-detail">Jan–Apr 2026 · 88%</p>
+          </article>
+          <article class="credential-card">
+            <p class="credential-issuer">NPTEL</p>
+            <h4 class="credential-name">Mathematics for Machine Learning</h4>
+          </article>
+        </div>
+        <h3 class="section-subtitle simulations-title">Virtual Work Simulations</h3>
+        <div class="credentials-grid">
+          <article class="credential-card">
+            <p class="credential-issuer">Deloitte</p>
+            <h4 class="credential-name">Data Analytics</h4>
+            <p class="credential-detail">Data analysis and forensic technology · Dec 2025</p>
+          </article>
+          <article class="credential-card">
+            <p class="credential-issuer">AWS</p>
+            <h4 class="credential-name">Solutions Architecture</h4>
+            <p class="credential-detail">Scalable hosting architecture design · Dec 2025</p>
+          </article>
+          <article class="credential-card">
+            <p class="credential-issuer">Goldman Sachs</p>
+            <h4 class="credential-name">Operations</h4>
+            <p class="credential-detail">Operations fundamentals and transaction facilitation · Dec 2025</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <h2 id="contact-title" class="section-title">Get in touch</h2>
+        <div class="section-divider"></div>
+        <div class="contact-inner">
+          <div class="contact-left">
+            <h3 class="contact-headline">Let’s build something <span>reliable.</span></h3>
+            <p class="contact-intro">Reach out about AI engineering roles, internships, or projects involving document search, reliable APIs, and real-time systems.</p>
+            <dl class="contact-details">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a id="email-link" class="contact-email" href="mailto:gouravzx7@gmail.com">gouravzx7@gmail.com</a>
+                  <button type="button" class="copy-email" id="copy-email" hidden>Copy email</button>
+                </dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>India</dd>
+              </div>
+            </dl>
+            <p class="copy-status" id="copy-status" role="status"></p>
+            <div class="contact-socials">
+              <a href="https://github.com/devgouravmax123" class="profile-link" aria-label="GitHub profile" title="GitHub">
+                <img src="assets/github.png" alt="" width="32" height="32">
+              </a>
+              <a id="linkedin-link" href="https://www.linkedin.com/in/gourav-singh-144b2825b/" class="profile-link profile-linkedin" aria-label="LinkedIn profile" title="LinkedIn">
+                <img src="assets/linkedin.png" alt="" width="32" height="32">
+              </a>
+            </div>
+          </div>
+          <form class="contact-form" id="contact-form" action="mailto:gouravzx7@gmail.com" method="post" enctype="text/plain" aria-describedby="contact-note">
+            <div class="form-row">
+              <div class="form-group"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" placeholder="Your name" required></div>
+              <div class="form-group"><label for="contact-email">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            </div>
+            <div class="form-group"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" placeholder="Role, internship, or collaboration" required></div>
+            <div class="form-group"><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Tell me what you’re working on." required></textarea></div>
+            <button type="submit" class="send-btn">Open email draft</button>
+            <p id="contact-note">Opens a draft in your email app for you to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p class="foot-left">&copy; 2026 Gourav Singh</p><a class="foot-right" href="#hero">Back to top</a></footer>
+</body>
+</html>
